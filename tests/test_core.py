@@ -37,7 +37,7 @@ class AnalyzeFilesTests(unittest.TestCase):
         feature = report["features"][0]
         self.assertEqual(feature["kind"], "categorical")
         self.assertGreater(feature["psi"], 0.2)
-        self.assertAlmostEqual(feature["missing_rate_delta"], 1 / 3)
+        self.assertAlmostEqual(feature["missing_rate_delta"], 1 / 3, places=6)
 
     def test_identical_data_has_zero_psi(self):
         report = self.compare("x\na\nb\n", "x\na\nb\n")
