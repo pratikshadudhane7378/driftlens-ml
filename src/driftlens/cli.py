@@ -1,6 +1,7 @@
 """Command-line interface for DriftLens."""
 
 import argparse
+import csv
 import json
 import sys
 from pathlib import Path
@@ -18,7 +19,7 @@ def main(argv=None):
 
     try:
         report = analyze_files(args.baseline, args.current, bins=args.bins)
-    except (OSError, UnicodeError, csv_error_types(), ValueError) as error:
+    except (OSError, UnicodeError, csv.Error, ValueError) as error:
         parser.error(str(error))
 
     rendered = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
@@ -27,9 +28,3 @@ def main(argv=None):
     else:
         sys.stdout.write(rendered)
     return 0
-
-
-def csv_error_types():
-    import csv
-
-    return csv.Error
