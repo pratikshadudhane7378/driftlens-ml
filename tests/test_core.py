@@ -31,8 +31,8 @@ class AnalyzeFilesTests(unittest.TestCase):
 
     def test_categorical_shift_and_missing_rate_are_reported(self):
         report = self.compare(
-            "plan\nfree\nfree\npro\n",
-            "plan\nenterprise\n\nenterprise\n",
+            "plan,region\nfree,west\nfree,east\npro,west\n",
+            "plan,region\nenterprise,east\n,west\nenterprise,west\n",
         )
         feature = report["features"][0]
         self.assertEqual(feature["kind"], "categorical")

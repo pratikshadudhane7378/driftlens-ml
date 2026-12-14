@@ -21,9 +21,10 @@ def _read_csv(path):
         for line_number, row in enumerate(reader, start=2):
             if None in row:
                 raise ValueError(f"{path}:{line_number}: row has more values than the header")
+            if all(value is None for value in row.values()):
+                continue
             values = {name: (row.get(name) or "").strip() for name in columns}
-            if any(values.values()):
-                rows.append(values)
+            rows.append(values)
 
     if not rows:
         raise ValueError(f"{path}: CSV must contain at least one non-empty data row")
