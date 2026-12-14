@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "driftlens-ml"
+version = "0.1.0"
+description = "Interpretable, dependency-free dataset drift reports for tabular ML"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {file = "LICENSE"}
+authors = [{name = "DriftLens contributors"}]
+
+[project.scripts]
+driftlens = "driftlens.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
